@@ -4,13 +4,13 @@ inoremap <silent><expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<C-h>"
 inoremap <silent><expr> <CR> pumvisible() ? coc#_select_confirm() : "\<CR>"
 
 " Go to definition / type / implementation / references
-nnoremap <silent> gd :call CocActionAsync('definition')<CR>
-nnoremap <silent> gy :call CocActionAsync('typeDefinition')<CR>
-nnoremap <silent> gi :call CocActionAsync('implementation')<CR>
-nnoremap <silent> gr :call CocActionAsync('references')<CR>
+nnoremap <silent> <leader>gd :call CocActionAsync('jumpDefinition')<CR>
+nnoremap <silent> <leader>gy :call CocActionAsync('jumpTypeDefinition')<CR>
+nnoremap <silent> <leader>gi :call CocActionAsync('jumpImplementation')<CR>
+nnoremap <silent> <leader>gr :call CocActionAsync('jumpReferences')<CR>
 
 " Show documentation (hover)
-nnoremap <silent> K :call CocActionAsync('doHover')<CR>
+nnoremap <silent> <leader>K :call CocActionAsync('doHover')<CR>
 
 " Rename symbol
 nnoremap <silent> <leader>rn :call CocActionAsync('rename')<CR>
