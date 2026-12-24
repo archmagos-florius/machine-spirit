@@ -1,10 +1,11 @@
-" Core Vim options (we'll fill later)
+set nocompatible
 set number
 set relativenumber
 set cursorline
-set termguicolors
+" Terminal.app on macOS Sequoia uses the 256-color palette.
+if has('termguicolors') && ($TERM_PROGRAM !=# 'Apple_Terminal' || $COLORTERM ==# 'truecolor')
+  set termguicolors
+endif
 set background=dark
-syntax enable
-set nocompatible
 syntax on
 filetype plugin indent on

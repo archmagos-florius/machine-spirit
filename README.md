@@ -1,159 +1,66 @@
-# ⚙️ *MACHINE–SPIRIT*
+# Machine Spirit
 
-### *A Vim Configuration for the Faithful Servants of the Omnissiah*
+A portable setup for macOS Terminal, zsh and Vim. After downloading the
+folder, installation works offline using only the tools included with macOS.
+No administrator access, package manager, developer tools or plugin downloads
+are required.
 
-*A modular, portable Vim environment blessed for PHP, Laravel, JavaScript, TypeScript, and holy productivity.*
+## One-time setup
 
----
+Download the ZIP and unzip it in Finder. In Terminal, type `/bin/zsh -f `
+(including the final space), drag `install.zsh` into the window and press Return.
+Or, from the extracted folder:
 
-## ❖ **Rite of Activation**
-
-To awaken the Machine-Spirit within Vim, inscribe the following sigil in your `~/.vimrc`:
-
-```vim
-source ~/machine-spirit/core.vim
+```sh
+/bin/zsh -f install.zsh
 ```
 
-Upon sourcing this script, Vim shall load each sanctified module in the ordained order.
+Open a new tab with **⌘T**. The installer writes standalone `~/.zshrc` and
+`~/.vimrc` files. You can delete the download after installation and importing
+the optional profile.
 
----
+- **Shell only:** `/bin/zsh -f install.zsh --shell-only` leaves Vim untouched.
+- **Existing settings:** the installer stops before changing conflicting files.
+  Use `--replace` to move them to the private backup directory printed during
+  installation. `~/.zprofile` and installed apps are left alone.
+- **Updates:** download the latest folder and run the installer again. Identical
+  files are skipped. Review local edits before using `--replace`.
+- **Rollback:** move the generated files aside and restore the corresponding
+  files from the backup, then open a new tab.
 
-## ❖ **Rite of Cloning**
+## Terminal
 
-Upon acquiring a new dataslate (machine), recite the following incantation:
+Apple's Basic profile works as-is. For a charcoal background, warm text,
+an amber cursor and SF Mono 13 pt, double-click **terminal/Machine Spirit.terminal**.
+To keep it for new windows, choose **Terminal → Settings → Profiles →
+Machine Spirit → Default**. Choose it in **General** too if Terminal opens a
+specific startup profile.
 
-```bash
-git clone https://github.com/<you>/machine-spirit.git ~/machine-spirit
+```text
+mario@mac ~ %
+mario@mac ~/machine-spirit (main ✎) %
 ```
 
-The sacred directory now resides within the `/home` forge.
+The path is blue. A red `%` indicates a failed command. When Git is already
+available, the prompt shows the branch inside a repository and a pencil for
+staged, unstaged or untracked changes. On a fresh Mac the Git section stays
+hidden. `ls` uses colors, `ll` lists details and Tab completes commands.
 
----
+## Vim
 
-## ❖ **Rites of Maintenance** *(Makefile Commands)*
+Vim uses its built-in Retrobox colors, with Desert as a fallback on older Macs.
+Start Vim in a project directory to search from there.
 
-The Forge-Masters have provided runes of power to maintain the plugin cohorts:
+| Keys | Action |
+| --- | --- |
+| `Space ps` | Find a file by name; use Tab to complete |
+| `Space bs` | List buffers and select one by number |
+| `Space rs` | Search files for literal text and open results |
+| `Space e` | Reopen search results |
+| `Space gd` | Find a local declaration with Vim's `gd` |
+| `Space f` | Reindent the file |
+| `Space Space` | Clear search highlighting |
+| `Ctrl-N` / `Ctrl-P` | Complete words in insert mode |
 
-```bash
-make -C ~/machine-spirit install
-```
-
-> *Summons and installs all vim-plug warrior spirits.*
-
-```bash
-make -C ~/machine-spirit update
-```
-
-> *Updates all plugins to their most refined cybernetic forms.*
-
-```bash
-make -C ~/machine-spirit coc-install
-```
-
-> *Installs & updates all Coc language-spirits listed in `g:coc_global_extensions`.*
-
-These rituals are to be invoked after initial cloning or whenever the Machine-Spirit demands purification.
-
----
-
-## ❖ **The Litany of Language-Spirits (Coc Extensions)**
-
-Recorded in `coc-langs.vim`:
-
-```vim
-let g:coc_global_extensions = [
-  \ 'coc-tsserver',
-  \ 'coc-json',
-  \ 'coc-html',
-  \ 'coc-css',
-  \ 'coc-phpls',
-  \ ]
-```
-
-These extensions empower the Lexmechanic (you) with:
-
-* **JavaScript / TypeScript augury**
-* **JSON schema prophecy**
-* **HTML structuring discipline**
-* **CSS shaping wisdom**
-* **PHP / Laravel machine-language communion**
-
----
-
-## ⚙️ **Sanctioned Theme Plugin**
-
-### **1. Gruvbox — Rite of Earth & Shadow**
-
-```
-Plug 'morhetz/gruvbox'
-```
-
-A venerable scheme—stable, readable, and compatible with all terminal worlds.
-
----
-
-## 📜 **Ritual of Activation**
-
-Within `theme.vim`, the sacred invocation is inscribed:
-
-```vim
-set termguicolors      " Allow 24-bit color communion
-set background=dark    " Prepare the ritual for darkness
-colorscheme gruvbox    " or: colorscheme <theme-name>
-```
-
-Your `core.vim` ensures the ritual is performed:
-
-```vim
-execute 'source ' . s:cfgdir . '/theme.vim'
-```
-
----
-
-## 🗃️ **Directory of Holy Aesthetics**
-
-Your repository now contains:
-
-```
-machine-spirit/
-  theme.vim          ← Holds colorscheme invocations
-```
-
----
-
-## ❖ **Keybindings: Rites of Invocation**
-
-The *Leader Runes* are bound to the sacred sigil:
-
-```vim
-let mapleader = " "
-```
-
-Thus the rituals are invoked as:
-
-| Command      | Gesture       | Effect                                |
-| ------------ | ------------- | ------------------------------------- |
-| `<leader>p`  | `Space + p`   | Open file search (`:Files`)           |
-| `<leader>b`  | `Space + b`   | Switch buffers                        |
-| `<leader>r`  | `Space + r`   | Ripgrep (search the entire forge)     |
-| `<leader>f`  | `Space + f`   | Format via Coc                        |
-| `<leader>rn` | `Space + r n` | Rename symbol via the language-spirit |
-
-These mappings are declared in `mappings.vim`, where all Invocations of Power reside.
-
----
-
-## ❖ **Directory Structure: Temple of Modules**
-
-```
-machine-spirit/
-  core.vim              ← The Grand Machine Invocation
-  settings.vim          ← Base Vim liturgies
-  plug-bootstrap.vim    ← Auto-installation of vim-plug
-  plug-core.vim         ← Plugin declarations
-  mappings.vim          ← Keybindings of power
-  coc-conf.vim          ← Behavior of the language-spirit
-  coc-langs.vim         ← List of Coc extensions
-  fzf-conf.vim          ← Rites of Fuzzy Searching
-  Makefile              ← Forge rituals
-```
+To test installation in a temporary home directory, run
+`/bin/zsh -f tests/install.zsh`.

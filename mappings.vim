@@ -10,3 +10,6 @@ nnoremap <leader><Down>  :resize -2<CR>
 
 " Clear search highlight
 nnoremap <leader><space> :nohlsearch<CR>
+
+autocmd BufWritePre * %s/\s\+$//e
+
