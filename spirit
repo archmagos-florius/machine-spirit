@@ -1,0 +1,3 @@
+#!/bin/zsh
+echo "Machine Spirit"
+echo "Version: 0.1.0"
