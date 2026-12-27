@@ -1,31 +1,21 @@
 #!/bin/zsh
-readonly SEPA="${(l:40::-:)}"
-readonly ROOT=${0:A:h}
-readonly RUNTIME_DIR="$ROOT/runtime/bin"
-readonly CONFIG_DIR="$ROOT/config/zsh"
-readonly CONFIG_FILE="$ROOT/config/zsh/init.zsh"
+readonly root="${0:A:h}"
+source "$root/core/env.zsh" || exit 1
+source "$machine_spirit_core/ui.zsh" || exit 1
+
 readonly VERSION="v0.1.0"
 readonly NAME="Machine Spirit"
-readonly HEADER="$SEPA
-$NAME - $VERSION
-$SEPA
-All hail the Omnissiah!"
-readonly HELPER="$SEPA
-Available incantations:
-$SEPA
-	help		Show available incantations
-	status		See current status of the machine spirit
-	version		Check Version of current machine spirit"
-
 
 help() {
-	print -r -- "$HEADER
-
-$HELPER"
+	machine_spirit_section "Available Incantations"
+	machine_spirit_row "help" "Show available incantations"
+	machine_spirit_row "status" "See current status of the machine spirit"
+	machine_spirit_row "version" "Check Version of current machine spirit"
 }
 
 version() {
-	print -r -- "$HEADER"
+	machine_spirit_section "$NAME - $VERSION"
+	print -r "All hail the Omnissiah"
 }
 
 status() {
@@ -35,37 +25,34 @@ status() {
 	local config_file_access
 	local operational=1
 
-	if [[ -d "$CONFIG_DIR" ]]; then
+	if [[ -d "$machine_spirit_config" ]]; then
 		config_dir_access="[OK]"
 	else
 		config_dir_access="[FAIL]"
 		operational=0
 	fi
 
-	if [[ -f "$CONFIG_FILE" && -r "$CONFIG_FILE" ]]; then
+	if [[
+		-f "$machine_spirit_config_zsh/init.zsh" &&
+		-r "$machine_spirit_config_zsh/init.zsh"
+	]]; then
 		config_file_access="[OK]"
 	else
 		config_file_access="[FAIL]"
 		operational=0
 	fi
 
-	print -r -- "$HEADER
+	machine_spirit_section "Environment"
+	machine_spirit_row "Root" "$root"
+	machine_spirit_row "Runtime" "$machine_spirit_bin"
+	machine_spirit_row "Shell" "${SHELL:t}"
+	machine_spirit_row "Platform" "$platform"
+	machine_spirit_row "Architecture" "$arch"
+	print
+	machine_spirit_section "Diagnostics"
+	machine_spirit_row "$config_dir_access" "Config Dir Access"
+	machine_spirit_row "$config_file_access" "Config File Access"
 
-$SEPA
-Environment
-$SEPA
-Root		$ROOT
-Runtime		$RUNTIME_DIR
-Shell		${SHELL:t}
-Platform	$platform
-Architecture	$arch
-
-$SEPA
-Diagnostics
-$SEPA
-$config_dir_access		Config Dir Accessible
-$config_file_access		Config File Accessible
-"
 	if (( $operational )); then
 		print -r "$NAME is operational."
 	else
@@ -73,10 +60,6 @@ $config_file_access		Config File Accessible
 		exit 1
 	fi
 }
-if [[ -d $CONFIG_DIR && -f $CONFIG_FILE && -r $CONFIG_FILE ]]; then
-	source "$CONFIG_FILE"
-	print -l $path
-fi
 
 case "$1" in
 	""|help|--help|-h)
