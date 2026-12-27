@@ -1,3 +1,94 @@
 #!/bin/zsh
-echo "Machine Spirit"
-echo "Version: 0.1.0"
+readonly SEPA="${(l:40::-:)}"
+readonly ROOT=${0:A:h}
+readonly RUNTIME_DIR="$ROOT/runtime/bin"
+readonly CONFIG_DIR="$ROOT/config/zsh"
+readonly CONFIG_FILE="$ROOT/config/zsh/init.zsh"
+readonly VERSION="v0.1.0"
+readonly NAME="Machine Spirit"
+readonly HEADER="$SEPA
+$NAME - $VERSION
+$SEPA
+All hail the Omnissiah!"
+readonly HELPER="$SEPA
+Available incantations:
+$SEPA
+	help		Show available incantations
+	status		See current status of the machine spirit
+	version		Check Version of current machine spirit"
+
+
+help() {
+	print -r -- "$HEADER
+
+$HELPER"
+}
+
+version() {
+	print -r -- "$HEADER"
+}
+
+status() {
+	local platform=$(uname -s)
+	local arch=$(uname -m)
+	local config_dir_access
+	local config_file_access
+	local operational=1
+
+	if [[ -d "$CONFIG_DIR" ]]; then
+		config_dir_access="[OK]"
+	else
+		config_dir_access="[FAIL]"
+		operational=0
+	fi
+
+	if [[ -f "$CONFIG_FILE" && -r "$CONFIG_FILE" ]]; then
+		config_file_access="[OK]"
+	else
+		config_file_access="[FAIL]"
+		operational=0
+	fi
+
+	print -r -- "$HEADER
+
+$SEPA
+Environment
+$SEPA
+Root		$ROOT
+Runtime		$RUNTIME_DIR
+Shell		${SHELL:t}
+Platform	$platform
+Architecture	$arch
+
+$SEPA
+Diagnostics
+$SEPA
+$config_dir_access		Config Dir Accessible
+$config_file_access		Config File Accessible
+"
+	if (( $operational )); then
+		print -r "$NAME is operational."
+	else
+		print -r "$NAME is not currently operational."
+		exit 1
+	fi
+}
+if [[ -d $CONFIG_DIR && -f $CONFIG_FILE && -r $CONFIG_FILE ]]; then
+	source "$CONFIG_FILE"
+	print -l $path
+fi
+
+case "$1" in
+	""|help|--help|-h)
+		help
+		;;
+	version|--version|-v)
+		version
+		;;
+	status|--status|-s)
+		status
+		;;
+	*)
+		echo "Incantation not recognized, exiting" >&2
+		exit 2
+esac
