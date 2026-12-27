@@ -5,5 +5,3 @@
 } || return 1
 typeset -U PATH path
 export PATH="$machine_spirit_bin:$PATH"
-
-
