@@ -1,6 +1,6 @@
 machine_spirit_section() {
 	local div=""
-	div="${(l:40::-:)}"
+	div="${(l:40::-:)div}"
 	print -rl -- "$div" "$1" "$div"
 }
 

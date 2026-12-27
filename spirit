@@ -61,7 +61,7 @@ status() {
 	fi
 }
 
-case "$1" in
+case "${1:-}" in
 	""|help|--help|-h)
 		help
 		;;
