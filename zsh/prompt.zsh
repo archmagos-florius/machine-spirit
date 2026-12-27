@@ -1,3 +1,4 @@
+# Machine Spirit: Independent | Sourced directly by zsh.
 # Apple's git shim asks to install developer tools if no toolchain is selected.
 typeset -g _machine_spirit_git_path=${commands[git]:-}
 if [[ $_machine_spirit_git_path == /usr/bin/git ]] &&

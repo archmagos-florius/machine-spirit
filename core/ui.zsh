@@ -1,3 +1,4 @@
+# Machine Spirit: Centralized | Loaded by the CLI.
 machine_spirit_section() {
 	local div=""
 	div="${(l:40::-:)div}"

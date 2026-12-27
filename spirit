@@ -1,16 +1,23 @@
 #!/bin/zsh
+# Machine Spirit: Centralized | CLI entry point and module loader.
 readonly root="${0:A:h}"
 source "$root/core/env.zsh" || exit 1
 source "$machine_spirit_core/ui.zsh" || exit 1
-
+source "$machine_spirit_core/install.zsh" || exit 1
 readonly VERSION="v0.1.0"
 readonly NAME="Machine Spirit"
+
+install() {
+	machine_spirit_install_vim || return 1
+	machine_spirit_install_zsh || return 1
+}
 
 help() {
 	machine_spirit_section "Available Incantations"
 	machine_spirit_row "help" "Show available incantations"
 	machine_spirit_row "status" "See current status of the machine spirit"
 	machine_spirit_row "version" "Check Version of current machine spirit"
+	machine_spirit_row "install" "Install $NAME dependencies"
 }
 
 version() {
@@ -64,6 +71,9 @@ status() {
 case "${1:-}" in
 	""|help|--help|-h)
 		help
+		;;
+	install|--install|-i)
+		install
 		;;
 	version|--version|-v)
 		version
